@@ -1,0 +1,115 @@
+.wrap {
+    padding-top: 0px;
+    position: absolute;
+    width: 1000px;
+    overflow:auto;
+}
+
+.bottom {
+    position: absolute;
+    top: 230px;
+    bottom: 70px;  /* Увеличен отступ для селектора темы */
+    left: 0;
+    right: 0;
+    display: flex;
+}
+
+.directive: {
+}
+
+.etalon, .request {
+    margin: 10px;
+}
+
+.fleft {
+    /*float:left;*/
+    flex: 0 0 350px;  /* Фиксированная ширина */
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.fleft > span {
+    flex-shrink: 0;  /* Заголовок не растягивается */
+}
+
+.fright {
+    /*float: right;*/
+    flex: 1;  /* Занимает оставшееся пространство */
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    padding: 10px;
+}
+
+.fright .status {
+    flex-shrink: 0;  /* Не растягивается */
+    margin-bottom: 5px;
+}
+
+.fmargin {
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Первый div - заголовок (компактный) */
+.fmargin > div:first-child {
+    flex-shrink: 0;
+    margin-bottom: 5px;
+}
+
+/* Второй div - textarea (растягивается) */
+.fmargin > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Третий div - информация о длине (компактный) */
+.fmargin > div:last-child {
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.fleft p {
+    display: flex;
+    flex: 1;
+    margin: 0;
+}
+
+.textarea {
+    background:	ivory;
+    margin-top: 10px;
+    line-height: 20px;
+    flex: 1;  /* Растягивается на всю доступную высоту */
+    min-height: 200px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+textarea{
+    resize: none;
+}
+
+.answer {
+    outline: 0;
+    padding: 0.8em;
+    line-height: 20px;
+    flex: 1;  /* Растягивается на всю доступную высоту */
+    min-height: 200px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-send {
+   background-color: white;
+   background-color: lightgreen;
+   color: blue;
+    -moz-border-radius:  5px; /* Firefox */
+    -webkit-border-radius:  5px; /* Safari 4 */
+    border-radius:  5px; /* IE 9, Safari 5, Chrome */
+}
+
+#list_url {width: 300px;}

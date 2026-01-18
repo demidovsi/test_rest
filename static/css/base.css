@@ -1,0 +1,184 @@
+input {border: 1px solid #7a7b7e; /* Параметры рамки */}
+       box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+}
+
+input{accent-color: rebeccapurple;}
+input:not(:checked){opacity: 0.9;}
+input[type=checkbox]{transform:scale(1.2); margin:0px 0px 0px;}
+
+.container-flash {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 500px;
+    z-index: 100;
+}
+
+.container {
+    padding-top: 20px;
+    margin: 10px;
+    bottom: 0px;
+    overflow:auto;
+}
+
+#user_name {
+    position: fixed;
+    bottom: 42px;
+    right: 10px;
+    padding-top: 10px;
+    padding-right: 10px;
+    z-index: 5;
+}
+
+#urls {
+    position: fixed;
+    bottom: 10px;
+    right: 0px;
+    padding-top: 10px;
+    padding-right: 10px;
+    z-index: 5;
+}
+
+.main {
+    margin: 0px;
+    height: 100%;
+    width: 100%;
+    overflow:auto;
+}
+
+.menu {
+    position: fixed;
+/*    float: top;*/
+    height: 30px;
+}
+
+body { display: none; }
+
+table {
+    border-collapse: collapse; /* Убираем двойные линии между ячейками */
+    border-color: #a0a0a0 !important;
+}
+
+/* Базовое изменение цвета границ для всех таблиц */
+table, th, td {
+    border-color: #a0a0a0 !important;
+}
+select {
+    border-radius: 7px;
+    height: 30px; /* Высота */
+}
+
+thead { /* фиксация заголовка сверху */
+  position: -webkit-sticky;
+  position: -moz-sticky;
+  position: -ms-sticky;
+  position: -o-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.simple-text {
+    border: none;
+    margin: 5px;
+}
+
+.button_lr {
+    background: #E0FFFF; /* Цвет фона */
+    background: white; /* Цвет фона */
+    border: 1px solid #7a7b7e; /* Параметры рамки */
+    width: 30px; /* Ширина кнопки */
+    height: 30px; /* Высота */
+    border-radius: 25px;
+}
+
+.button-href {
+    background: white; /* Цвет фона */
+    color: blue;
+    border: none; /* Параметры рамки */
+}
+
+.button-href:hover{
+    background: yellow; /* Цвет фона */
+    color: green;
+    /*border: none; /* Параметры рамки */
+}
+
+.button-choose {
+    /*background: white; /* Цвет фона */
+    border: 1px solid #7a7b7e;
+    height: 30px;
+    border-radius: 15px;
+
+    filter: sepia(100%);
+    -webkit-filter: sepia(100%);
+}
+
+.button-delete {
+    /*background: lightgray; /* Цвет фона */
+    border: 1px solid #7a7b7e;
+    border: none;
+    height: 20px;
+    border-radius: 15px;
+}
+
+.btn-create-class {
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(lightblue), to(#EBFFFF));
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(lightgray), to(#EBFFFF));
+    height: 30px;
+   color: red;
+    -moz-border-radius:  10px; /* Firefox */
+    -webkit-border-radius:  10px; /* Safari 4 */
+    border-radius:  10px; /* IE 9, Safari 5, Chrome */
+}
+
+.button-action {
+    height: 30px;
+    border-radius: 15px;
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(lightblue), to(#EBFFFF));
+    padding-left: 15px;
+    padding-right: 15px;
+    box-shadow: 2px 2px gray;
+}
+
+.button-action-green {
+    height: 30px;
+    border-radius: 15px;
+    background: -webkit-gradient(linear, 0 0, 0 100%, from(lightgreen), to(#FFFFFF));
+    padding-left: 15px;
+    padding-right: 15px;
+    box-shadow: 2px 2px gray;
+}
+
+.btn-menu {
+    border: none;
+    border: 1px solid #808080;
+    height: 30px;
+}
+
+.btn-menu-active {
+    border: 1px solid green;
+    height: 30px;
+}
+
+.loading-icon {
+    display: none;
+    position: fixed;
+    top: 25%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: #000;
+    animation: spin 1s linear infinite;
+    z-index: 1000;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.button-simple {
+    border: 1px solid #808080;
+    height: 30px;
+}

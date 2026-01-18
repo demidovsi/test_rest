@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    REST запросы
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="/static/css/index.css" xmlns="http://www.w3.org/1999/html">
+<form method="post" name="{{own}}">
+    <div class="wrap">
+        {% include "include/select_language.html" %}
+        <div id="loadingIcon" class="loading-icon"><img src="/static/image/waiting.png" width="128" height="128"></div>
+        <span style="color: {{colors['green']}};"> <font size="5"> <b>{{par['title']}}</b></font></span>
+        <div class="directive">
+            <button type="submit" name="send_request" class="simple-text" id="send_request"
+                    style="background: {{colors['background']}}; color: {{colors['blue']}}; font-size: 18px;">
+                <img src="/static/image/action.png" width="20" height="20">
+                <u>Послать запрос</u>
+            </button>
+            Директива:
+            <select name="directive" style="background: {{colors['background']}}; color: {{colors['color_combobox']}};">
+                {% for unit in par['list_directive'] %}
+                    {% if par['directive'] == unit %}
+                        <option value="{{unit}}" selected>{{unit}} </option>
+                    {% else %}
+                        <option value="{{unit}}">{{unit}} </option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            url:
+            <select name="url" title="URL для запроса к REST API" id="list_url" style="background: {{colors['background']}}; color: {{colors['color_combobox']}};">
+                {% for unit in par['list_url'] %}
+                    {% if par['url'] == unit %}
+                        <option value="{{unit}}" selected>{{unit}} </option>
+                    {% else %}
+                        <option value="{{unit}}">{{unit}} </option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+
+            <button type="submit" name="do_login" title="Выполнить авторизацию и получить токен"
+                    style="background: {{colors['background']}}; color: {{colors['blue']}}; padding: 2px 8px; margin-left: 5px;">
+                Login
+            </button>
+
+            {% if par['url'] in par['custom_urls'] %}
+            <button type="submit" name="delete_url" title="Удалить выбранный URL из списка"
+                    style="background: {{colors['background']}}; color: {{colors['red']}}; padding: 2px 8px; margin-left: 5px;">
+                ✕
+            </button>
+            {% endif %}
+
+            <br>
+            <span style="font-size: 14px;">Новый URL:</span>
+            <input type="text" name="new_url" id="new_url" size="50" placeholder="http://example.com:5000/"
+                   style="background: {{colors['background']}}; color: {{colors['black']}};"
+                   title="Введите новый URL для добавления в список">
+            <button type="submit" name="add_url" title="Добавить URL в список"
+                    style="background: {{colors['background']}}; color: {{colors['green']}}; padding: 2px 8px;">
+                + Добавить
+            </button>
+        </div> <!-- directive -->
+        <div class="etalon">
+            Эталонные запросы:
+            <input type="text" name="first_text" list="request-list" size="95" class="select_combobox"
+                   style="background: {{colors['background']}}; color: {{colors['black']}};"
+                   title="Паттерны возможных запросов в REST API">
+            <datalist id="request-list">
+                {% for unit in par['list_request'] %}
+                    {% if par['text_request'] == unit['url'] %}
+                        <option value="{{unit['dir']}} {{unit['url']}}" selected>{{unit['dir']}} {{unit['url']}} </option>
+                    {% else %}
+                        <option value="{{unit['dir']}} {{unit['url']}}">{{unit['dir']}} {{unit['url']}} </option>
+                    {% endif %}
+                {% endfor %}
+            </datalist>
+        </div> <!-- etalon -->
+        <div class="request">
+<!--            нажатие на ENTER не даст submit-->
+            Запрос на выполнение:
+            <input type="search" name="text_request" size="102" onkeydown="return event.key != 'Enter';"
+                   style="background: {{colors['background']}}; color: {{colors['color_combobox']}};"
+                   value="{{par['text_request']}}" title="Чистый текст запроса к REST API">
+        </div> <!-- request -->
+    </div> <!-- wrap -->
+    <div class="bottom">
+    <!--        Левая часть-->
+        <div class="fleft">
+            <span style="color: {{colors['blue']}}">Body: </span>
+            <p>
+    <!-- это для возможности использовать при вводе TAB -->
+                <textarea cols="42" spellcheck="false" class="textarea" tabindex="4" name="body"
+                          onkeydown="if(event.keyCode===9){var v=this.value,s=this.selectionStart,e=this.selectionEnd;
+                          this.value=v.substring(0, s)+'\t'+v.substring(e);this.selectionStart=this.selectionEnd=s+1;
+                          return false;}" style="background: {{colors['background']}}; color: {{colors['black']}};"
+                title="Содержимое BODY, которое будет передаваться в REST API. Не все endpoint это требуют">{{par['body']}}
+                </textarea>
+            </p>
+        </div>
+
+    <!--    Правая часть-->
+        <div class="fright">
+            <div class="status">
+                {% if par['error'] == 1 %}
+                    &nbsp;&nbsp;&nbsp;Status_code: <span style="color: {{colors['red']}}"> <b>{{par['status_code']}}</b> </span>
+                {% else %}
+                &nbsp;&nbsp;&nbsp;Status_code: <span style="color: {{colors['green']}}"><b>{{par['status_code']}}</b></span>
+                {% endif %}
+            </div>
+            <div class="fmargin">
+                    <div>
+                        <span style="color: {{colors['red']}};"> Текст ответа на запрос:</span>
+                        {% if par['time_request'] != '' %}
+                        &nbsp;&nbsp;(затрачено <b>{{par['time_request']}}</b> sec)
+                        {% endif %}
+                    </div>
+                    <div>
+                        <textarea cols="74" spellcheck="false" readonly name="answer" class="answer"
+                                  style="background: {{colors['background']}}; color: {{colors['black']}};">{{par['answer']}}
+                        </textarea>
+                    </div>
+                <div>
+                    {% if par['len_answer'] %}
+                        Длина ответа: <b>{{par['len_answer']}}</b>&nbsp;&nbsp;
+                    {% endif %}
+                    {% if par['count_array'] %}
+                        Элементов= <b>{{par['count_array']}}</b>
+                    {% endif %}
+                </div>
+            </div> <!_-- fmargin -->
+        </div>
+    </div> <!-- bottom -->
+</form>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+        var loadingIcon = document.querySelector('#loadingIcon');
+    $(function() {
+        $(document).ready(function () {
+
+          $('.select_combobox').on('change', function()  { document.forms['{{own}}'].submit(); });
+          $('#send_request').on('click', function()  { loadingIcon.style.display = 'block';  document.forms['{{own}}'].submit(); });
+
+          $(function () { $('body').show();
+             }); // end ready
+
+        });
+    });
+
+    document.getElementById('{{own}}').addEventListener('submit', function(event) {
+        loadingIcon.style.display = 'block';
+    });
+  </script>
+
+{% endblock %}

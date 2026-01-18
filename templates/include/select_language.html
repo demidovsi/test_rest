@@ -1,0 +1,24 @@
+<div id="user_name">
+    {% if languages %}
+        <select class="combo" name="select_language" id="select_language"
+                title="Выбор языка интерфейса"
+                style="background: {{colors['background']}}; color: {{colors['yellow']}}"
+                onchange="choose_language()">
+        </select>
+      {% endif %}
+        <select class="combo" name="select_theme_form" id="select_theme_form"
+                title="Выбор цветовой темы"
+                style="background: {{colors['background']}}; color: {{colors['blue']}}"
+                onchange="choose_theme()">
+            {% if upr['select_theme'] == 'black' %}
+                <option value="black" selected>black</option>
+            {% else %}
+                <option value="black">black</option>
+            {% endif %}
+            {% if upr['select_theme'] == 'white' %}
+                <option value="white" selected>white</option>
+            {% else %}
+                <option value="white">white</option>
+            {% endif %}
+        </select>
+</div>
